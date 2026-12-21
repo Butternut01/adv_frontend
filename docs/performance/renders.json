@@ -1,0 +1,180 @@
+{
+  "Open page": {
+    "initial": {
+      "total": 5030,
+      "rows": 5000,
+      "renderMs": 1987,
+      "commits": 6,
+      "top": {
+        "RecordRow": 5000,
+        "RecordsPage": 3,
+        "AsyncView": 3,
+        "StatTile": 3,
+        "Tooltip": 2,
+        "TooltipBoundingBoxImpl": 2,
+        "DefaultTooltipContent": 2,
+        "RenderedRoute": 2
+      }
+    },
+    "memo": {
+      "total": 5027,
+      "rows": 5000,
+      "renderMs": 1002,
+      "commits": 5,
+      "top": {
+        "RecordRow": 5000,
+        "RecordsPage": 3,
+        "AsyncView": 3,
+        "StatTile": 3,
+        "Tooltip": 2,
+        "TooltipBoundingBoxImpl": 2,
+        "DefaultTooltipContent": 2,
+        "RenderedRoute": 2
+      }
+    },
+    "optimized": {
+      "total": 65,
+      "rows": 17,
+      "renderMs": 27,
+      "commits": 9,
+      "top": {
+        "VirtualRow": 17,
+        "RecordRow": 17,
+        "List": 4,
+        "RecordsPage": 3,
+        "AsyncView": 3,
+        "StatTile": 3,
+        "Tooltip": 2,
+        "TooltipBoundingBoxImpl": 2
+      }
+    }
+  },
+  "Type one letter": {
+    "initial": {
+      "total": 5007,
+      "rows": 5000,
+      "renderMs": 721,
+      "commits": 1,
+      "top": {
+        "RecordRow": 5000,
+        "StatTile": 3,
+        "RecordsTable": 1,
+        "RecordsFilters": 1,
+        "RecordsSummary": 1,
+        "RecordsHeader": 1
+      }
+    },
+    "memo": {
+      "total": 7,
+      "rows": 0,
+      "renderMs": 12,
+      "commits": 2,
+      "top": {
+        "StatTile": 3,
+        "RecordsTable": 2,
+        "RecordsFilters": 1,
+        "RecordsSummary": 1
+      }
+    },
+    "optimized": {
+      "total": 26,
+      "rows": 0,
+      "renderMs": 8,
+      "commits": 2,
+      "top": {
+        "VirtualRow": 17,
+        "StatTile": 3,
+        "RecordsTable": 2,
+        "List": 2,
+        "RecordsFilters": 1,
+        "RecordsSummary": 1
+      }
+    }
+  },
+  "Sort by weight": {
+    "initial": {
+      "total": 5007,
+      "rows": 5000,
+      "renderMs": 762,
+      "commits": 1,
+      "top": {
+        "RecordRow": 5000,
+        "StatTile": 3,
+        "RecordsTable": 1,
+        "RecordsFilters": 1,
+        "RecordsSummary": 1,
+        "RecordsHeader": 1
+      }
+    },
+    "memo": {
+      "total": 5005,
+      "rows": 4999,
+      "renderMs": 741,
+      "commits": 1,
+      "top": {
+        "RecordRow": 4999,
+        "StatTile": 3,
+        "RecordsTable": 1,
+        "RecordsSummary": 1,
+        "RecordsHeader": 1
+      }
+    },
+    "optimized": {
+      "total": 41,
+      "rows": 17,
+      "renderMs": 18,
+      "commits": 1,
+      "top": {
+        "VirtualRow": 17,
+        "RecordRow": 17,
+        "StatTile": 3,
+        "RecordsTable": 1,
+        "RecordsSummary": 1,
+        "RecordsHeader": 1,
+        "List": 1
+      }
+    }
+  },
+  "Select one row": {
+    "initial": {
+      "total": 5007,
+      "rows": 5000,
+      "renderMs": 651,
+      "commits": 1,
+      "top": {
+        "RecordRow": 5000,
+        "StatTile": 3,
+        "RecordsTable": 1,
+        "RecordsFilters": 1,
+        "RecordsSummary": 1,
+        "RecordsHeader": 1
+      }
+    },
+    "memo": {
+      "total": 6,
+      "rows": 1,
+      "renderMs": 5,
+      "commits": 1,
+      "top": {
+        "StatTile": 3,
+        "RecordsTable": 1,
+        "RecordsSummary": 1,
+        "RecordRow": 1
+      }
+    },
+    "optimized": {
+      "total": 24,
+      "rows": 1,
+      "renderMs": 2,
+      "commits": 1,
+      "top": {
+        "VirtualRow": 17,
+        "StatTile": 3,
+        "RecordsTable": 1,
+        "RecordsSummary": 1,
+        "List": 1,
+        "RecordRow": 1
+      }
+    }
+  }
+}

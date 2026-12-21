@@ -1,0 +1,214 @@
+{
+  "runs": 3,
+  "median": {
+    "Open page: main thread busy, ms": {
+      "initial": 1915.2,
+      "memo": 1687.2,
+      "optimized": 154.9,
+      "change %": -91.9
+    },
+    "DOM elements": {
+      "initial": 55082,
+      "memo": 55084,
+      "optimized": 289,
+      "change %": -99.5
+    },
+    "JS heap, MB": {
+      "initial": 23.4,
+      "memo": 23.4,
+      "optimized": 8.1,
+      "change %": -65.4
+    },
+    "Type one letter: main thread busy, ms": {
+      "initial": 816.2,
+      "memo": 83.7,
+      "optimized": 29.3,
+      "change %": -96.4
+    },
+    "Type one letter: input to next paint, ms": {
+      "initial": 744,
+      "memo": 72,
+      "optimized": 24,
+      "change %": -96.8
+    },
+    "Sort by weight: main thread busy, ms": {
+      "initial": 2065.9,
+      "memo": 1897.7,
+      "optimized": 46.8,
+      "change %": -97.7
+    },
+    "Sort by weight: input to next paint, ms": {
+      "initial": 1912,
+      "memo": 1768,
+      "optimized": 48,
+      "change %": -97.5
+    },
+    "Select one row: main thread busy, ms": {
+      "initial": 839.3,
+      "memo": 60,
+      "optimized": 24.8,
+      "change %": -97
+    },
+    "Select one row: input to next paint, ms": {
+      "initial": 760,
+      "memo": 56,
+      "optimized": 32,
+      "change %": -95.8
+    }
+  },
+  "samples": {
+    "Open page: main thread busy, ms": {
+      "initial": [
+        1812.5720000000003,
+        1942.6569999999997,
+        1915.2249999999997
+      ],
+      "memo": [
+        1685.065,
+        1687.2219999999998,
+        1734.9790000000003
+      ],
+      "optimized": [
+        170.88,
+        146.43600000000004,
+        154.90099999999995
+      ]
+    },
+    "DOM elements": {
+      "initial": [
+        55082,
+        55082,
+        55082
+      ],
+      "memo": [
+        55084,
+        55084,
+        55084
+      ],
+      "optimized": [
+        289,
+        289,
+        289
+      ]
+    },
+    "JS heap, MB": {
+      "initial": [
+        23.395456,
+        23.3915,
+        23.391512
+      ],
+      "memo": [
+        23.392684,
+        23.392468,
+        23.392176
+      ],
+      "optimized": [
+        8.120724,
+        8.120428,
+        8.119632
+      ]
+    },
+    "Type one letter: main thread busy, ms": {
+      "initial": [
+        849.6109999999999,
+        816.1610000000005,
+        800.0149999999999
+      ],
+      "memo": [
+        91.85300000000007,
+        83.68199999999979,
+        81.38600000000042
+      ],
+      "optimized": [
+        24.826999999999884,
+        29.315000000000055,
+        29.586000000000013
+      ]
+    },
+    "Type one letter: input to next paint, ms": {
+      "initial": [
+        792,
+        744,
+        728
+      ],
+      "memo": [
+        64,
+        72,
+        72
+      ],
+      "optimized": [
+        24,
+        24,
+        24
+      ]
+    },
+    "Sort by weight: main thread busy, ms": {
+      "initial": [
+        1904.3030000000003,
+        2110.745,
+        2065.922
+      ],
+      "memo": [
+        2014.3069999999998,
+        1789.5410000000002,
+        1897.6689999999999
+      ],
+      "optimized": [
+        42.14199999999994,
+        53.077999999999975,
+        46.846000000000004
+      ]
+    },
+    "Sort by weight: input to next paint, ms": {
+      "initial": [
+        1752,
+        1936,
+        1912
+      ],
+      "memo": [
+        1880,
+        1664,
+        1768
+      ],
+      "optimized": [
+        32,
+        48,
+        56
+      ]
+    },
+    "Select one row: main thread busy, ms": {
+      "initial": [
+        748.6099999999997,
+        839.2930000000006,
+        855.2110000000002
+      ],
+      "memo": [
+        56.11300000000119,
+        64.67199999999957,
+        60.02700000000095
+      ],
+      "optimized": [
+        15.162000000000035,
+        24.750999999999976,
+        27.169000000000096
+      ]
+    },
+    "Select one row: input to next paint, ms": {
+      "initial": [
+        672,
+        760,
+        784
+      ],
+      "memo": [
+        56,
+        72,
+        56
+      ],
+      "optimized": [
+        32,
+        24,
+        32
+      ]
+    }
+  }
+}

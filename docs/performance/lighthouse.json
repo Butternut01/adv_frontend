@@ -1,0 +1,24 @@
+{
+  "initial": {
+    "Score": 96,
+    "FCP, ms": 759,
+    "LCP, ms": 759,
+    "TBT, ms": 210,
+    "Speed Index, ms": 869,
+    "Transferred, kB": 406,
+    "Unused JS, kB": 258,
+    "scores": "87 95 96 100 100",
+    "TBT runs": "505 263 210 75 25"
+  },
+  "optimized": {
+    "Score": 99,
+    "FCP, ms": 759,
+    "LCP, ms": 759,
+    "TBT, ms": 120,
+    "Speed Index, ms": 761,
+    "Transferred, kB": 289,
+    "Unused JS, kB": 151,
+    "scores": "96 99 99 99 100",
+    "TBT runs": "221 120 133 108 17"
+  }
+}

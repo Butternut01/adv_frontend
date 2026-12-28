@@ -33,12 +33,15 @@ const saveTasks = (next: TaskRow[]) => {
 
 const fail = (status: number, message: string) => HttpResponse.json({ message }, { status });
 
-/** Latency, simulated outage and token check shared by all protected endpoints. */
-async function guard(request: Request) {
+/** Latency, simulated outage, token and role checks shared by all protected endpoints. */
+async function guard(request: Request, roles?: string[]) {
   await delay(import.meta.env.MODE === 'test' ? 0 : 400);
   if (local.get(FAIL_KEY, false)) return fail(500, 'Simulated server error (500).');
   const token = request.headers.get('Authorization')?.replace('Bearer mock-', '');
-  if (!users.some((u) => u.id === token)) return fail(401, 'Your session has expired.');
+  // The role comes from the server's own list, never from what the browser claims.
+  const user = users.find((u) => u.id === token);
+  if (!user) return fail(401, 'Your session has expired.');
+  if (roles && !roles.includes(user.role)) return fail(403, 'Your role does not allow this action.');
   return null;
 }
 
@@ -51,6 +54,8 @@ export const handlers = [
     if (!user || body.password !== DEMO_PASSWORD) return fail(401, 'Wrong username or password.');
     return HttpResponse.json({ token: `mock-${user.id}`, user });
   }),
+
+  http.get('*/api/users', async ({ request }) => (await guard(request, ['admin'])) ?? HttpResponse.json(users)),
 
   http.get('*/api/departments', async ({ request }) =>
     (await guard(request)) ?? HttpResponse.json(departments.map(({ id, name }) => ({ id, name })))),
@@ -97,7 +102,29 @@ export const handlers = [
     });
   }),
 
-  http.get('*/api/records', async ({ request }) => (await guard(request)) ?? HttpResponse.json(wasteRecords())),
+  http.get('*/api/records', async ({ request }) => {
+    const blocked = await guard(request);
+    if (blocked) return blocked;
+    const params = new URL(request.url).searchParams;
+    const search = params.get('search')?.trim().toLowerCase();
+    const departmentId = params.get('departmentId');
+    const wasteClass = params.get('wasteClass');
+    return HttpResponse.json(
+      wasteRecords().filter(
+        (r) =>
+          (!departmentId || r.departmentId === departmentId) &&
+          (!wasteClass || r.wasteClass === wasteClass) &&
+          (!search || `${r.id} ${r.departmentName} ${r.operator} ${r.status}`.toLowerCase().includes(search)),
+      ),
+    );
+  }),
+
+  http.get('*/api/records/:id', async ({ request, params }) => {
+    const blocked = await guard(request);
+    if (blocked) return blocked;
+    const record = wasteRecords().find((r) => r.id === params.id);
+    return record ? HttpResponse.json(record) : fail(404, 'Record not found.');
+  }),
 
   http.get('*/api/tasks', async ({ request }) => (await guard(request)) ?? HttpResponse.json(tasks)),
 

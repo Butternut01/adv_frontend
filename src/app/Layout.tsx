@@ -1,7 +1,7 @@
 import { Suspense, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { NavLink, Outlet } from 'react-router-dom';
-import { loggedOut, selectUser } from '@/features/auth';
+import { canOpen, loggedOut, selectUser } from '@/features/auth';
 import { useForecastMonitoring } from '@/features/forecasts';
 import { selectOpenAlertCount } from '@/features/notifications';
 import { USE_MOCKS } from '@/shared/config';
@@ -37,7 +37,8 @@ export function Layout() {
           <NavLink to="/records">Records</NavLink>
           <NavLink to="/tasks">Tasks</NavLink>
           <NavLink to="/notifications">Notifications{alertCount > 0 && <span className="badge">{alertCount}</span>}</NavLink>
-          {user?.role !== 'head' && <NavLink to="/settings">Settings</NavLink>}
+          {canOpen(user?.role, 'settings') && <NavLink to="/settings">Settings</NavLink>}
+          {canOpen(user?.role, 'users') && <NavLink to="/users">Users</NavLink>}
           <NavLink to="/profile">Profile</NavLink>
         </nav>
         <div className="aside-foot">

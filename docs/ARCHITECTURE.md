@@ -15,6 +15,7 @@ flowchart TD
     Records["records"]
     Tasks["tasks"]
     Notifications["notifications"]
+    Users["users"]
   end
   subgraph SHARED["shared"]
     UI["ui: Card, StatTile, AsyncView"]
@@ -62,6 +63,7 @@ src/
     records/       virtualized table of 5,000 records
     tasks/         collection task board
     notifications/ alerts and threshold settings
+    users/         accounts and roles, administrators only
   shared/
     api/           base API, shared types, error messages
     config/        environment settings
@@ -85,8 +87,10 @@ src/
 | Method and path | Purpose |
 |---|---|
 | `POST /login` | Returns a token and user |
+| `GET /users` | Accounts and roles. Administrators only, otherwise 403 |
 | `GET /departments` | Department list |
 | `GET /summary` | Dashboard totals |
 | `GET /forecasts?departmentId=&horizon=` | History, forecast, interval, metrics |
-| `GET /records` | All waste records |
+| `GET /records?search=&departmentId=&wasteClass=` | Waste records that match the filters; all filters are optional |
+| `GET /records/:id` | One waste record, or 404 |
 | `GET /tasks`, `POST /tasks`, `PATCH /tasks/:id` | Collection tasks |

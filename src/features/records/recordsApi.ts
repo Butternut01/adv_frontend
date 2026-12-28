@@ -12,8 +12,9 @@ export interface WasteRecord {
   status: 'collected' | 'stored' | 'disposed';
 }
 
-export const { useGetRecordsQuery } = baseApi.injectEndpoints({
+export const { useGetRecordsQuery, useGetRecordQuery } = baseApi.injectEndpoints({
   endpoints: (build) => ({
     getRecords: build.query<WasteRecord[], void>({ query: () => '/records' }),
+    getRecord: build.query<WasteRecord, string>({ query: (id) => `/records/${encodeURIComponent(id)}` }),
   }),
 });

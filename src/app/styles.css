@@ -56,6 +56,9 @@ th, td { text-align: left; padding: .4rem; border-bottom: 1px solid var(--grid);
 summary { cursor: pointer; }
 .records { padding: 0; overflow-x: auto; }
 .records-body { height: 560px; overflow-y: auto; min-width: 860px; }
+.record-details dl { display: grid; gap: .75rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: .75rem 0 0; }
+.record-details dt { color: var(--muted); font-size: .85rem; }
+.record-details dd { margin: 0; }
 .record-row { display: grid; grid-template-columns: 40px 100px 80px 1.4fr 60px 90px 100px 1fr 90px; align-items: center; height: 40px; padding: 0 .75rem; border-bottom: 1px solid var(--grid); font-size: .9rem; }
 .record-row > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .record-row.selected { background: #e6f0fc; }

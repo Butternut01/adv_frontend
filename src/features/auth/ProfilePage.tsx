@@ -2,7 +2,7 @@ import { useSelector } from 'react-redux';
 import { Card } from '@/shared/ui';
 import { selectUser } from './authSlice';
 
-const roleNames = { admin: 'Administrator', manager: 'Waste manager', head: 'Department head' };
+const roleNames = { admin: 'Administrator', manager: 'Manager', head: 'Regular user (department head)' };
 
 export function ProfilePage() {
   const user = useSelector(selectUser);

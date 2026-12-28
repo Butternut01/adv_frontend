@@ -1,3 +1,4 @@
+import { NavLink } from 'react-router-dom';
 import type { Department } from '@/shared/api/types';
 import { kg, shortDate } from '@/shared/lib/format';
 import { StatTile } from '@/shared/ui';
@@ -78,14 +79,16 @@ export interface RecordRowProps {
   record: WasteRecord;
   rowIndex: number;
   selected: boolean;
+  /** Address of the details page. The study variants have no links, so their cost does not change. */
+  to?: string;
   onToggle: (id: string) => void;
 }
 
-export function RecordRow({ record, rowIndex, selected, onToggle }: RecordRowProps) {
+export function RecordRow({ record, rowIndex, selected, to, onToggle }: RecordRowProps) {
   return (
     <div className={selected ? 'record-row selected' : 'record-row'} role="row" aria-rowindex={rowIndex}>
       <span role="cell"><input type="checkbox" checked={selected} aria-label={`Select ${record.id}`} onChange={() => onToggle(record.id)} /></span>
-      <span role="cell">{record.id}</span>
+      <span role="cell">{to ? <NavLink to={to}>{record.id}</NavLink> : record.id}</span>
       <span role="cell">{shortDate(record.date)}</span>
       <span role="cell">{record.departmentName}</span>
       <span role="cell">{record.wasteClass}</span>

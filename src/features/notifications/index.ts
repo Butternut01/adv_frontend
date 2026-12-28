@@ -1,4 +1,6 @@
+import { lazy } from 'react';
+
 export { registerNotificationListeners } from './listeners';
-export { NotificationsPage } from './NotificationsPage';
 export { notificationsReducer, selectOpenAlertCount } from './notificationsSlice';
-export { SettingsPage } from './SettingsPage';
+export const NotificationsPage = lazy(() => import('./NotificationsPage').then((m) => ({ default: m.NotificationsPage })));
+export const SettingsPage = lazy(() => import('./SettingsPage').then((m) => ({ default: m.SettingsPage })));

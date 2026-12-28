@@ -1,12 +1,14 @@
 import { combineReducers, configureStore, createListenerMiddleware } from '@reduxjs/toolkit';
 import { authReducer, registerAuthListeners } from '@/features/auth';
 import { notificationsReducer, registerNotificationListeners } from '@/features/notifications';
+import { recordsReducer } from '@/features/records';
 import { registerTaskListeners } from '@/features/tasks';
 import { baseApi } from '@/shared/api/baseApi';
 
 const rootReducer = combineReducers({
   auth: authReducer,
   notifications: notificationsReducer,
+  records: recordsReducer,
   [baseApi.reducerPath]: baseApi.reducer,
 });
 

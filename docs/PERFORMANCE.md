@@ -83,7 +83,8 @@ Loading of the login page (Lighthouse, median of 5 runs):
 - Browser search (Ctrl+F) finds only the rows in the DOM. The page has its own search instead.
 - Virtualization needs a fixed row height. `aria-rowcount` and `aria-rowindex` tell assistive tools the real table size.
 - Memoization keeps the sorted and filtered arrays in memory. This is small next to the DOM savings.
-- The first visit to a lazy page needs one more request. Small pages (tasks, settings, profile) stay in the main bundle.
+- The first visit to a lazy page needs one more request. Small pages (tasks, settings, profile) stayed in the main bundle
+  during this study (commit `e7386c5`); they became lazy later.
 
 ## Limits of the measurements
 
